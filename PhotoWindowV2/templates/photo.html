@@ -1,0 +1,10 @@
+{% if s.photo %}
+<figure class="spot-photo">
+  <a href="{{ s.photo.source }}" target="_blank" rel="noopener noreferrer">
+    <img src="{{ url_for('location_photo', asset_id=s.photo.asset) }}" alt="Photograph of or from {{ s.name }}" loading="lazy">
+  </a>
+  <figcaption>{{ s.photo.caption or "Location photo" }} · Taken {{ s.photo.taken or 'on an unknown date' }} · {{ s.photo.author }} · {{ s.photo.license }} · <a href="{{ s.photo.source }}">{{ s.photo.provider }}</a>{% if s.photo.article %} · <a href="{{ s.photo.article }}">Wikipedia</a>{% endif %}{% if theme %} · {% if s.photo.theme_match %}Theme-matched photo{% else %}Location reference photo · Theme unverified{% endif %}{% endif %}</figcaption>
+</figure>
+{% else %}
+<p class="photo-empty">No verified photo available for this location.</p>
+{% endif %}

@@ -1,0 +1,17 @@
+{% extends 'base.html' %}
+{% block content %}
+<h1>{{ s.name }}</h1>
+<p>{{ s.address }}</p>
+{% include 'photo.html' %}
+<div class="panel">
+  <h2>Weather outlook</h2>
+  {% if s.weather %}
+  <p>{{ s.weather.temperature_c }}°C · {{ s.weather.precipitation_probability }}% rain probability · {{ s.weather.precipitation_mm }} mm precipitation · {{ s.weather.cloud_cover_percent }}% cloud cover</p>
+  <p>Forecast for {{ s.weather.forecast_time }} Seattle time. Forecasts may change.</p>
+  {% else %}<p class="muted">Forecast unavailable for this time.</p>{% endif %}
+  {% for line in s.timing %}<p>{{ line }}</p>{% endfor %}
+  <form method="post" action="/favorites/add"><input type="hidden" name="spot_id" value="{{ s.id }}"><button>Save to favorites</button></form>
+</div>
+<div id="map" aria-label="Location map"></div>
+<script type="application/json" id="map-data" data-theme="{{ theme }}">{{ spots|tojson }}</script>
+{% endblock %}

@@ -1,0 +1,275 @@
+{
+  "Alki Beach Park": [
+    {
+      "author": "Steven Pavlov",
+      "filename": "alki-beach-park-sunset.jpg",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Sunset._Alki_Beach,_Seattle._(March,_2014).jpg",
+      "taken": "2014-03-07",
+      "themes": [
+        "sunset",
+        "scenic",
+        "waterfront"
+      ]
+    }
+  ],
+  "Denny Blaine Park": [
+    {
+      "author": "Joe Mabel",
+      "filename": "denny-blaine-park.jpg",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Denny_Blaine_Park_01.jpg",
+      "taken": "2007-09-21",
+      "themes": [
+        "scenic",
+        "waterfront"
+      ]
+    }
+  ],
+  "Discovery Park": [
+    {
+      "author": "Cody Logan",
+      "filename": "discovery-park.jpg",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:West_Point_Light,_May_2011.jpg",
+      "taken": "2011-05-30",
+      "themes": [
+        "scenic",
+        "waterfront"
+      ]
+    }
+  ],
+  "Gas Works Park": [
+    {
+      "author": "Photo by Liesl Matthies",
+      "filename": "gas-works-park.jpg",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Aerial_Gas_Works_Park_September_2011.jpg",
+      "taken": "2011-09-05",
+      "themes": [
+        "scenic",
+        "waterfront",
+        "skyline"
+      ]
+    },
+    {
+      "author": "WikiPedant",
+      "filename": "gas-works-park-sunset.jpg",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Seattle_from_Gas_Works_Park2013.jpg",
+      "taken": "2013-06-30",
+      "themes": [
+        "sunset",
+        "scenic",
+        "skyline",
+        "waterfront"
+      ]
+    }
+  ],
+  "Golden Gardens Park": [
+    {
+      "author": "Joe Mabel",
+      "filename": "golden-gardens-park-sunset.jpg",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Golden_Gardens_sunset_pano.jpg",
+      "taken": "2009-06-03",
+      "themes": [
+        "sunset",
+        "scenic",
+        "waterfront"
+      ]
+    }
+  ],
+  "Jefferson Park": [
+    {
+      "author": "Lumpytrout",
+      "filename": "jefferson-park.jpg",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Jefferson_park_trees_in_snow.jpg",
+      "taken": "2010-11-30",
+      "themes": [
+        "scenic",
+        "nature"
+      ]
+    }
+  ],
+  "Kerry Park": [
+    {
+      "author": "Sage Ross",
+      "filename": "kerry-park.jpg",
+      "license": "CC BY-SA 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Kerry_Park_on_a_nice_evening,_2014-10-19.jpg",
+      "taken": "2014-10-19",
+      "themes": [
+        "scenic",
+        "skyline"
+      ]
+    },
+    {
+      "author": "Guywelch2000",
+      "filename": "kerry-park-sunset.jpg",
+      "license": "CC BY 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Space_Needle_and_Seattle_skyline_from_Kerry_Park_with_waxing_gibbous_moon,_27_June_2026.jpg",
+      "taken": "2026-06-27",
+      "themes": [
+        "sunset",
+        "scenic",
+        "skyline",
+        "skyscrapers"
+      ]
+    },
+    {
+      "author": "Jdtaylor428",
+      "caption": "Mount Rainier photographed from Kerry Park.",
+      "filename": "kerry-park-rainier.jpg",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mount_Rainier_and_Seattle.jpg",
+      "taken": "2017-05-04",
+      "themes": [
+        "rainier",
+        "mountains",
+        "scenic",
+        "skyline"
+      ]
+    }
+  ],
+  "MacLean Park": [
+    {
+      "author": "Another Believer",
+      "filename": "maclean-park.jpg",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Seattle,_September_7,_2024_-_234.jpg",
+      "taken": "2024-09-07",
+      "themes": []
+    }
+  ],
+  "Madison Park North Beach": [
+    {
+      "author": "Joe Mabel",
+      "caption": "Lake Washington from Madison Park North Beach.",
+      "filename": "madison-reference.jpg",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Seattle_-_Madison_Park_North_Beach_03.jpg",
+      "taken": "2019-04-07",
+      "themes": [
+        "scenic",
+        "waterfront"
+      ]
+    }
+  ],
+  "Marshall Park": [
+    {
+      "author": "Seattle Municipal Archives  from Seattle, WA",
+      "filename": "marshall-park-sunset.jpg",
+      "license": "CC BY 2.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Seattle_-_Sunset_at_Marshall_Park,_2015_(51193950268).jpg",
+      "taken": "2015-07-18",
+      "themes": [
+        "sunset",
+        "scenic",
+        "mountains",
+        "waterfront"
+      ]
+    }
+  ],
+  "Matthews Beach Park": [
+    {
+      "author": "Joe Mabel",
+      "caption": "Lake Washington shoreline at Matthews Beach Park.",
+      "filename": "matthews-reference.jpg",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Seattle_-_Matthews_Beach_Park_04.jpg",
+      "taken": "2016-05-06",
+      "themes": [
+        "scenic",
+        "waterfront",
+        "nature"
+      ]
+    }
+  ],
+  "Montlake Playfield": [
+    {
+      "author": "Joe Mabel",
+      "filename": "montlake-playfield.jpg",
+      "license": "CC BY-SA 3.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Seattle_-_Montlake_Playfield_01.jpg",
+      "taken": "2007-09-26",
+      "themes": [
+        "scenic"
+      ]
+    }
+  ],
+  "Piers 62 and 63": [
+    {
+      "author": "Joe Mabel",
+      "caption": "Pier 62 at sunset, photographed from Overlook Walk.",
+      "filename": "piers-62-and-63-sunset.jpg",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Seattle_-_Overlook_Walk_07.jpg",
+      "taken": "2024-10-25",
+      "themes": [
+        "sunset",
+        "scenic",
+        "waterfront"
+      ]
+    }
+  ],
+  "Seward Park": [
+    {
+      "author": "Joe Mabel",
+      "caption": "Mount Rainier photographed from Seward Park.",
+      "filename": "seward-park-rainier.jpg",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Mount_Rainier_from_Seward_Park_2018-12-24_-_02.jpg",
+      "taken": "2018-12-24",
+      "themes": [
+        "rainier",
+        "mountains",
+        "scenic",
+        "waterfront"
+      ]
+    }
+  ],
+  "Warren G. Magnuson Park": [
+    {
+      "author": "Fancibaer",
+      "caption": "Lake Washington from Magnuson Park.",
+      "filename": "magnuson-reference.jpg",
+      "license": "CC0",
+      "source": "https://commons.wikimedia.org/wiki/File:Magnuson_Park,_Seattle_Washington,_USA_2.jpg",
+      "taken": "2010-10-29",
+      "themes": [
+        "scenic",
+        "waterfront",
+        "nature"
+      ]
+    }
+  ],
+  "Washington Park Arboretum": [
+    {
+      "author": "Waqcku  at  English Wikipedia",
+      "filename": "washington-park-arboretum.jpg",
+      "license": "Public domain",
+      "source": "https://commons.wikimedia.org/wiki/File:UWArboretumwetlands.JPG",
+      "taken": "",
+      "themes": [
+        "scenic",
+        "waterfront",
+        "nature"
+      ]
+    }
+  ],
+  "West Montlake Park": [
+    {
+      "author": "Joe Mabel",
+      "filename": "west-montlake-park.jpg",
+      "license": "CC BY-SA 4.0",
+      "source": "https://commons.wikimedia.org/wiki/File:Seattle_-_West_Montlake_Park_from_the_water_-_2025-07-09.jpg",
+      "taken": "2025-07-09",
+      "themes": [
+        "scenic",
+        "waterfront"
+      ]
+    }
+  ]
+}

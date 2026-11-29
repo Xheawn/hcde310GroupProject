@@ -1,0 +1,38 @@
+{% extends 'base.html' %}
+{% block content %}
+<small>YOUR PHOTO BREAK</small>
+<h1>Explore Seattle</h1>
+<p>{{ duration }} minutes · {{ theme }} · {{ start }}{% if citywide %} · All Seattle viewpoints{% endif %}</p>
+{% if planned %}<p>Planned start {{ planned.strftime('%b %d, %Y at %I:%M %p') }} Seattle time</p>{% endif %}
+<p class="muted">Distances are straight-line estimates. Historical photos show either the requested theme or a reference view of the location.</p>
+{% if spots %}
+<div class="layout">
+  <section>
+    {% for s in spots %}
+    <article class="panel">
+      <small>RECOMMENDATION {{ loop.index }}</small>
+      <h2><a href="{{ url_for('spot', spot_id=s.id, theme=theme, planned_at=planned_at, duration_minutes=duration if planned else none) }}">{{ s.name }}</a></h2>
+      <p>{{ s.address }}</p>
+      {% include 'photo.html' %}
+      {% if s.weather %}
+      <p>{{ s.weather.temperature_c }}°C · {{ s.weather.precipitation_probability }}% rain · {{ s.weather.cloud_cover_percent }}% cloud</p>
+      {% else %}<p class="muted">Forecast unavailable for this time.</p>{% endif %}
+      <p><strong>Why here?</strong> {{ s.location_match }}{% if s.location_fit %} ({{ s.location_fit }}){% endif %} · {{ '%.1f'|format(s.distance_km) }} km straight-line.</p>
+      {% for line in s.timing %}<p>{{ line }}</p>{% endfor %}
+      {% if s.weather %}<small>Forecast for {{ s.weather.forecast_time }} Seattle time</small>{% endif %}
+      <form action="/favorites/add" method="post"><input type="hidden" name="spot_id" value="{{ s.id }}"><button>Save to favorites</button></form>
+    </article>
+    {% endfor %}
+  </section>
+  <section>
+    <div id="map" aria-label="Map of recommended viewpoints"></div>
+    <script type="application/json" id="map-data" data-theme="{{ theme }}"{% if planned %} data-planned-at="{{ planned_at }}" data-duration="{{ duration }}"{% endif %}>{{ spots|tojson }}</script>
+  </section>
+</div>
+{% elif image_search_incomplete %}
+<p>Some photo sources were temporarily unavailable, and no verified location photos could be loaded. Try again shortly.</p>
+{% else %}
+<p>No locations with verified photos were found {% if citywide %}in the Seattle viewpoint catalog.{% else %}within the current time budget. Try more time or search all Seattle viewpoints.{% endif %}</p>
+{% endif %}
+<a href="/">Change preferences</a>
+{% endblock %}
