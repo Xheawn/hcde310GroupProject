@@ -22,7 +22,7 @@ Users can save and remove locations from Favorites. The app stores `spot_id` and
 
 ## Flow diagram
 
-![Team diagram of the search and favorites flow](media/flow-diagram.jpg)
+![Team diagram of the search and favorites flow](flow_diagram.png)
 
 ## Design decision since P2
 
