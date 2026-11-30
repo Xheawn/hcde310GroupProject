@@ -30,13 +30,24 @@ In P2, the mockups showed a photo on each recommendation card. In V2, we require
 
 ## Priorities for P3
 
-1. **Verify the core flow on both teammates' machines.** Check live Seattle Viewpoints and Open-Meteo results, an empty search, and Favorites after restarting Flask. Confirm the README and configuration match the setup steps we actually use.
-2. **Test with three people and revise.** Observe each person's search, map use, and saving flow. Fix the highest-priority issue we observe and rerun the affected task.
-3. **Check accessibility.** Test keyboard navigation and visible focus, form labels and photo descriptions, and text contrast. Record the findings and fixes.
-4. **Validate our place-specific feature.** Check that users can locate a recommendation on the map, understand the straight-line distance, and explain whether the location works for their plans.
-5. **Improve recommendation explanations and fallback behavior.** Use details that helped rank each spot, such as distance and rain probability, to explain the recommendation. Check whether Favorites can give a more helpful response when the location service is unavailable.
-6. **Prepare the final demo and handoff.** Verify the demo scenario from a fresh setup and record the changes made after user testing.
+### Must Have
 
+1. **Verify the core flow:** Test live API requests, empty results, and JSON persistence on both teammates' machines.
+2. **Conduct usability testing:** Test with three UW students, identify problems, implement improvements, and retest.
+3. **Check accessibility:** Review keyboard navigation, visible focus, form labels, image descriptions, and text contrast.
+4. **Validate our place-specific feature:** Confirm that users can locate recommended viewpoints on the map and understand the recommendation reasons.
+
+### Should Have
+
+5. **Improve time recommendations:** Use sunrise, sunset, and hourly weather forecasts to recommend suitable photography times.
+6. **Improve travel estimates:** Account for actual walking routes, round-trip travel, and photography time.
+7. **Improve location data:** Simplify the Seattle Viewpoints API request and create a local JSON catalog with verified photography theme tags.
+8. **Improve weather scoring:** Consider precipitation probability, precipitation amount, and cloud cover according to the selected photography theme.
+9. **Improve recommendation explanations and fallback behavior:** Provide clearer reasons for recommendations and handle unavailable API data gracefully.
+
+### Final Delivery
+
+10. Verify the final application, update setup instructions, document changes made after user testing, and prepare the final demonstration.
 ## P3 usability test plan
 
 We plan to recruit three UW Seattle students through personal invitations. The roles and target date carry forward from P2. We will confirm individual times before testing.
