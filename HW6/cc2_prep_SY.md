@@ -1,21 +1,22 @@
-# CC2 Practice — Campus Events Example
+# CC2 Prep — Photo Window
 
 ## What the function does
 
-The save route receives an event ID from the results page. It reads the bookmark file, adds the event if it is new, and writes the updated list. On the diagram, this is the Save route box and its two arrows to the JSON file.
+I chose `storage.update()` in `PhotoWindowV2/storage.py`. It loads the existing favorites, adds or removes a viewpoint by its ID, and writes the updated list to `favorites.json`. On our flow diagram, it sits between the save route and the JSON file, where the app reads the current list and writes it back after making a change.
 
-## What if the file is missing?
+## What happens if something goes wrong?
 
-The read function returns an empty list. The first successful save then creates the JSON file with one entry.
+- **The JSON file is missing.** `storage.read()` returns an empty list. The first successful save creates `favorites.json` with the viewpoint ID and save time.
+- **The form has no valid viewpoint ID.** The save route rejects the request before it calls `storage.update()`.
+- **The Seattle Viewpoints API fails during the save.** The route checks that the viewpoint exists before calling `storage.update()`. If that lookup fails, the route shows an error and the saved list stays as it was.
+- **Someone saves the same viewpoint twice.** The function checks whether the ID is already in the list before adding it, so the second click does not create another entry.
+
+In our walkthrough, I saved West Montlake Park and saw its entry appear in `favorites.json`. After I restarted Flask and reopened Favorites, the app read the file again and showed the same park.
 
 ## One change I could make by hand
 
-I would change the success message to show a link back to the event. I would edit the return statement in the save route and use the event ID already submitted by the form. In my project prep, I would list the actual file and line numbers here.
+I would shorten the saved timestamp to show seconds without fractional seconds. On line 15 of `PhotoWindowV2/storage.py`, I would change `.isoformat()` to `.isoformat(timespec='seconds')` where the function sets `saved_at`. I would save a new viewpoint and check that its timestamp still includes the time-zone offset.
 
 ## Last code change
 
-[Link to the commit that last changed this function.]
-
-## HW5 look-back
-
-Example finding: The practice app added a duplicate record whenever someone clicked Save twice. I would catch this by submitting the same ID twice and checking how many records the file contains. In my project prep, I would use a real finding from my own HW5 and point to the relevant behavior in my project.
+[V2 commit — 4e8c78d]

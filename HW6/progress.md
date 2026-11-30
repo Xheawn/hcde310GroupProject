@@ -10,15 +10,12 @@ Users can save and remove locations from Favorites. The app stores `spot_id` and
 
 ### Live walkthrough
 
-- Search used: [starting point, time budget, and theme]
-- Result checked: [viewpoint name and forecast hour shown on the page]
-- Persistence check: [viewpoint saved, Flask stopped and restarted, and the same viewpoint found in Favorites]
-- Empty or error state checked: [input or condition and the message the app showed]
+[Watch the walkthrough: search, save, restart, and reopen Favorites](live-walkthrough.mov)
 
-[1. Search inputs](media/01-search.png) ·
-[2. Live recommendations](media/02-results.png) ·
-[3. Newly saved viewpoint](media/03-saved.png) ·
-[4. Favorites after restarting Flask](media/04-restarted.png)
+- **Search:** We started at UW Seattle, entered 60 minutes and Scenic views, and searched within the walking budget.
+- **Results:** Photo Window recommended West Montlake Park and showed its photo, map location, and recommendation reason. The Open-Meteo forecast for 9:00 a.m. Seattle time on November 30 showed 9.1°C, a 96% chance of rain, and 100% cloud cover.
+- **Save and reopen:** We saved West Montlake Park and saw it in Favorites and in `favorites.json`. We stopped and restarted Flask, then reopened Favorites and confirmed that the same viewpoint was still listed.
+- **Empty and error states:** The app has messages for no matches and API failures. Verifying those states in the running app remains a P3 task.
 
 ## Flow diagram
 
@@ -48,14 +45,15 @@ In P2, the mockups showed a photo on each recommendation card. In V2, we require
 ### Final Delivery
 
 10. Verify the final application, update setup instructions, document changes made after user testing, and prepare the final demonstration.
+
 ## P3 usability test plan
 
 We plan to recruit three UW Seattle students through personal invitations. The roles and target date carry forward from P2. We will confirm individual times before testing.
 
 | Participant | Why they fit our audience | Target session |
 | --- | --- | --- |
-| P1 — UW student who takes photos between classes | Can tell us whether the time budget helps them find somewhere nearby | Dec. 1, [time/status] |
-| P2 — UW student who photographs Seattle parks on weekends | Can tell us whether the weather and map help compare viewpoints | Dec. 1, [time/status] |
-| P3 — UW student who mainly takes phone photos and is unfamiliar with Seattle viewpoints | Can tell us whether the photos and recommendation reasons make sense without local knowledge | Dec. 1, [time/status] |
+| P1 — UW student who takes photos between classes | Can tell us whether the time budget helps them find somewhere nearby | Dec. 1 (tentative, time to be confirmed) |
+| P2 — UW student who photographs Seattle parks on weekends | Can tell us whether the weather and map help compare viewpoints | Dec. 1 (tentative, time to be confirmed) |
+| P3 — UW student who mainly takes phone photos and is unfamiliar with Seattle viewpoints | Can tell us whether the photos and recommendation reasons make sense without local knowledge | Dec. 1 (tentative, time to be confirmed) |
 
 Each participant will use the app to find a spot for a one-hour photo outing from UW, locate it on the map, explain why they would choose it, and save and reopen it in Favorites. We will track time to choose a spot, whether they need help, and which information influenced their choice. Our targets are for at least two of three participants to find a viable spot within three minutes without help and identify it on the map, and for all three to save and reopen a favorite without help. We plan to review the findings and make revisions on Dec. 2–4.
