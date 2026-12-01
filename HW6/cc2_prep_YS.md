@@ -21,7 +21,7 @@ This would allow the app to refresh its location data more frequently, although 
 
 ## Last code change
 
-[Insert the commit link.]
+4e8c78d5bd64c90980bfa798867015912dc0e6a9
 
 ## HW5 look-back
 
