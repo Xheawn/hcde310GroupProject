@@ -21,7 +21,9 @@ This would allow the app to refresh its location data more frequently, although 
 
 ## Last code change
 
-4e8c78d5bd64c90980bfa798867015912dc0e6a9
+## Last code change
+
+[V2 commit — 4e8c78d](https://github.com/Xheawn/hcde310GroupProject/commit/4e8c78d5bd64c90980bfa798867015912dc0e6a9)
 
 ## HW5 look-back
 
