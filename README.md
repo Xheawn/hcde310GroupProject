@@ -24,11 +24,7 @@ Recommendations appear when users submit their preferences. The application reme
 
 Based on usability concerns, we added separate explanations for the two search area options to make their differences clearer.
 
-When no suitable locations are found, the application suggests increasing the time budget or expanding the search area. If the  
-
-Seattle Viewpoints API is unavailable, the application displays an error message. If weather data is unavailable, users can still 
-
-view locations with a forecast-unavailable notice.
+When no suitable locations are found, the application suggests increasing the time budget or expanding the search area. If the Seattle Viewpoints API is unavailable, the application displays an error message. If weather data is unavailable, users can still view locations with a forecast-unavailable notice.
 
 These design choices help users understand what went wrong and continue using the application when possible.
 
@@ -125,8 +121,8 @@ See [AI Use Log](P3/ai_use.md) for details.
 ## Next Steps
 
 1. Integrate pedestrian routing data to improve walking-distance and travel-time accuracy.
-2. Improve the planned date and time input to reduce input errors and make scheduling easier.
-3. Display favorite timestamps in a more readable format to improve the favorites experience.
+2. Improve the planned date and time input based on Participant 2's feedback to reduce input errors and make scheduling easier.
+3. Display favorite timestamps in a more readable format based on Participant 3's feedback.
 
 ## Demo Video
 
