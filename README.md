@@ -24,7 +24,13 @@ Recommendations appear when users submit their preferences. The application reme
 
 Based on usability concerns, we added separate explanations for the two search area options to make their differences clearer.
 
-When no suitable locations are found, the application suggests increasing the time budget or expanding the search area.
+When no suitable locations are found, the application suggests increasing the time budget or expanding the search area. If the  
+
+Seattle Viewpoints API is unavailable, the application displays an error message. If weather data is unavailable, users can still 
+
+view locations with a forecast-unavailable notice.
+
+These design choices help users understand what went wrong and continue using the application when possible.
 
 ## Technical Choices
 
@@ -36,6 +42,12 @@ When no suitable locations are found, the application suggests increasing the ti
 - JSON: Provides lightweight persistent storage for favorites.
 
 Our depth feature is Made for a Place, implemented through Seattle-specific recommendations and an interactive map.
+
+Seattle Viewpoints provides information about where users can take photographs, while Open-Meteo helps them evaluate when weather conditions may be suitable.
+
+By combining these resources with personal preferences and time budgets, Photo Window provides personalized recommendations rather than simply displaying raw data.
+
+We chose Leaflet because geographic information is essential for exploring physical locations. JSON provides lightweight persistent storage without requiring a database.
 
 ## How to Run
 
@@ -77,6 +89,14 @@ python -m flask --app app run --port 8082
 
 No API keys are required for the main features. An optional `FLICKR_API_KEY` enables additional photo searches. See `.env.example`.
 
+If port 8082 is already in use, run:
+
+```bash
+python -m flask --app app run --port 8083
+```
+
+Then open http://127.0.0.1:8083.
+
 ## Testing
 
 Run automated tests using:
@@ -97,16 +117,16 @@ See [AI Use Log](P3/ai_use.md) for details.
 
 ## Limitations
 
-- Distances are straight-line estimates rather than actual walking routes.
-- Historical photographs may not reflect current conditions.
-- Weather forecasts may change and nearby locations may share similar forecasts.
-- Favorites are stored locally and shared rather than linked to individual accounts.
+- Walking distances are estimated using straight-line distances because pedestrian routing data is not integrated.
+- Historical photographs may not reflect current conditions because they are obtained from existing photo collections.
+- Nearby locations may share similar weather forecasts due to the spatial resolution of weather data.
+- Favorites are shared locally because individual user accounts are not implemented.
 
 ## Next Steps
 
-1. Integrate actual walking routes and travel-time estimates.
-2. Improve planned date and time input based on usability testing.
-3. Improve favorites management and personalization.
+1. Integrate pedestrian routing data to improve walking-distance and travel-time accuracy.
+2. Improve the planned date and time input to reduce input errors and make scheduling easier.
+3. Display favorite timestamps in a more readable format to improve the favorites experience.
 
 ## Demo Video
 

@@ -80,7 +80,30 @@ We asked participants to search for photography locations, review photos and wea
 - Observation: The participant explored the map and tried the favorites feature.
 - Feedback: The interactive map and favorites feature were useful, but the saved date and time could be displayed in a more readable format.
 
+## Design Iteration
+
+### Problem
+
+The original search area instructions combined multiple explanations in one paragraph, making the difference between the two search modes less clear. Participant 1 identified this issue during user testing.
+
+### Change
+
+We updated `PhotoWindowV2/templates/index.html` by adding separate explanations for "Within walking budget" and "All Seattle viewpoints."
+
+We also clarified that distances are straight-line estimates rather than actual walking routes.
+
+### Rationale
+
+This improvement helps users understand both search modes and choose an appropriate option based on their available time.
+
+### Verification
+
+After the modification, we manually tested both search modes and confirmed that they worked correctly.
+
+We also reran the automated test suite, and all 18 tests passed.
+
 ## Run Check
+
 
 ### Local Installation Verification
 
@@ -106,4 +129,9 @@ The local installation and application verification passed.
 
 ### Independent Run Check
 
-Pending verification by a non-team member on their own computer.
+- Tester: [Relationship to the team]
+- Device: [Operating system]
+- Task: Clone the repository and run Photo Window using only the README instructions.
+- Result: [Actual installation and application results]
+- Issues encountered: [Actual issues, or none]
+- Improvements made: [Changes made based on the run check, if any]

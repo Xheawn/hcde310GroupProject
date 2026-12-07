@@ -25,3 +25,12 @@ We verified AI-assisted work through:
 ## Reflection
 
 AI improved our development efficiency, but human review and practical testing were necessary to ensure reliable functionality. Our team remains responsible for the final implementation.
+
+## Problems and Fixes
+
+- Flask initially failed to start because the terminal was using the wrong Python environment. We resolved this by activating the correct virtual environment.
+- Port 8082 was already occupied. We used an alternative port to continue testing.
+- The search area instructions were unclear. We added separate explanations for both search modes without changing the backend logic.
+- We encountered an intermittent date-validation issue. Later searches worked correctly, but the exact cause remains unconfirmed.
+
+After the interface changes, we manually tested both search modes and reran all 18 automated tests successfully.
