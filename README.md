@@ -2,6 +2,60 @@
 
 Photo Window is a Flask web application that helps UW students discover photography locations in Seattle based on their available time, photography preferences, and weather conditions.
 
+## How to Run
+
+You’ll need Python 3.10 or later, Git, and an internet connection. On a Mac, open Terminal (press Command–Space and search for Terminal). On Windows, open PowerShell. Run the commands in the same window. VS Code is optional.
+
+1. Download a copy of the project to your computer (called cloning the repository).
+
+   ```bash
+   git clone https://github.com/Xheawn/hcde310GroupProject.git
+   ```
+
+2. Switch to the app folder inside the downloaded project.
+
+   ```bash
+   cd hcde310GroupProject/PhotoWindowV2
+   ```
+
+3. Create and activate a virtual environment. On macOS or Linux, run these commands.
+
+   ```bash
+   python3 -m venv .venv
+   source .venv/bin/activate
+   ```
+
+   On Windows, run these commands in PowerShell.
+
+   ```powershell
+   py -m venv .venv
+   .\.venv\Scripts\Activate.ps1
+   ```
+
+4. Install the Python packages Photo Window needs.
+
+   ```bash
+   python -m pip install -r requirements.txt
+   ```
+
+5. Start Photo Window. Leave this terminal window open while using the app.
+
+   ```bash
+   python -m flask --app app run --port 8082
+   ```
+
+6. Open http://127.0.0.1:8082 in your browser.
+
+No API keys are required for the main features. An optional `FLICKR_API_KEY` enables additional photo searches. See `.env.example`.
+
+If port 8082 is already in use, run:
+
+```bash
+python -m flask --app app run --port 8083
+```
+
+Then open http://127.0.0.1:8083.
+
 ## Target Audience and Value
 
 Our target users are UW students who enjoy photography and want to explore Seattle during their free time. Instead of checking maps, weather forecasts, and photography locations separately, users can find this information in one application.
@@ -44,54 +98,6 @@ Seattle Viewpoints provides information about where users can take photographs, 
 By combining these resources with personal preferences and time budgets, Photo Window provides personalized recommendations rather than simply displaying raw data.
 
 We chose Leaflet because geographic information is essential for exploring physical locations. JSON provides lightweight persistent storage without requiring a database.
-
-## How to Run
-
-Requirements: Python 3.10+ and an internet connection.
-
-1. Clone the repository:
-
-```bash
-git clone https://github.com/Xheawn/hcde310GroupProject.git
-cd hcde310GroupProject/PhotoWindowV2
-```
-
-2. Create and activate a virtual environment:
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-```
-
-For Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-3. Install dependencies:
-
-```bash
-python -m pip install -r requirements.txt
-```
-
-4. Start the application:
-
-```bash
-python -m flask --app app run --port 8082
-```
-
-5. Open http://127.0.0.1:8082 in your browser.
-
-No API keys are required for the main features. An optional `FLICKR_API_KEY` enables additional photo searches. See `.env.example`.
-
-If port 8082 is already in use, run:
-
-```bash
-python -m flask --app app run --port 8083
-```
-
-Then open http://127.0.0.1:8083.
 
 ## Testing
 

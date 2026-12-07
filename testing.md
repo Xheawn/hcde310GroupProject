@@ -129,9 +129,9 @@ The local installation and application verification passed.
 
 ### Independent Run Check
 
-- Tester: [Relationship to the team]
-- Device: [Operating system]
-- Task: Clone the repository and run Photo Window using only the README instructions.
-- Result: [Actual installation and application results]
-- Issues encountered: [Actual issues, or none]
-- Improvements made: [Changes made based on the run check, if any]
+- **Tester:** A friend of a team member with limited programming experience.
+- **Device:** MacBook Pro.
+- **Task:** Clone the repository and run Photo Window using only the README instructions.
+- **Result:** She downloaded the project, started Photo Window, and used the app in her browser.
+- **Issues encountered:** She was unsure what “clone the repository” meant and installed VS Code because she thought she needed it. She suggested giving the download command and the command to enter the app folder separate steps and copyable code blocks. She also wanted to see How to Run before Design Choices and Technical Choices.
+- **Improvements made:** We moved How to Run directly below the project introduction, explained cloning in plain language, and put each of the first two commands in its own numbered step. The instructions now explain how to open Terminal on a Mac and clarify that VS Code is optional.
