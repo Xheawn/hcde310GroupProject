@@ -21,7 +21,7 @@ Testing date: December 6, 2026
 | JSON storage | Save favorite records in a local JSON file | The location ID and saved time were successfully written to favorites.json. | Pass |
 | Unavailable favorite | Handle unavailable saved locations | The application displayed an unavailable-location message and allowed the user to remove the record. | Pass |
 | Empty state | Display a helpful message when no locations match | A one-minute search displayed a no-results message and suggested increasing the time budget or changing the search area. | Pass |
-| Date input validation | Accept valid dates in MM/DD/YYYY format | A valid date was temporarily rejected. The application worked again after troubleshooting, but the exact cause remains unconfirmed. | Needs retesting |
+| Date input validation | Accept valid dates in MM/DD/YYYY format | Valid dates and times were accepted during subsequent testing. The earlier intermittent issue remains unexplained. | Pass on retest |
 
 ### Automated Testing
 
