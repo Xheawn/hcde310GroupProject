@@ -1,1 +1,129 @@
-{% extends 'base.html' %}{% block content %}<section class="hero"><small>SEATTLE / FIELD GUIDE</small><h1>Find your next<br>photo window.</h1><p>Make the most of a break between classes. Discover local viewpoints with weather-aware recommendations.</p></section><form class="panel" action="/search" method="get" id="search-form"><h2>Plan your photo break</h2><label for="duration">Available time</label><input type="number" id="duration" name="duration_minutes" min="1" max="1440" step="1" value="60" required><small>Minutes (1–1440)</small><label for="planned-at">Planned start (optional)</label><input id="planned-at" type="datetime-local" name="planned_at"><small>Seattle local time</small><label for="theme">Photography theme</label><input id="theme" name="theme" list="themes" maxlength="200" placeholder="e.g. sunset, mountains, rainy city" value="Scenic views" required><datalist id="themes">{% for t in themes %}<option value="{{t}}">{% endfor %}</datalist><label for="start">Starting location</label><select id="start" name="starting_location">{% for s in starts %}<option>{{s}}</option>{% endfor %}</select><label for="search-area">Search area</label><select id="search-area" name="search_area"><option value="nearby">Within walking budget</option><option value="citywide">All Seattle viewpoints</option></select><p class="muted">Distances are straight-line estimates. All Seattle viewpoints includes locations beyond the walking budget. Themes help rank viewpoints. Each recommendation includes a verified location photo.</p><button>Find spots →</button><p id="loading" role="status" hidden>Finding photography spots near you…</p></form>{% endblock %}
+{% extends 'base.html' %}
+
+{% block content %}
+
+<section class="hero">
+    <small>SEATTLE / FIELD GUIDE</small>
+
+    <h1>Find your next<br>photo window.</h1>
+
+    <p>
+        Make the most of a break between classes.
+        Discover local viewpoints with weather-aware recommendations.
+    </p>
+</section>
+
+<form class="panel" action="/search" method="get" id="search-form">
+
+    <h2>Plan your photo break</h2>
+
+    <label for="duration">Available time</label>
+
+    <input
+        type="number"
+        id="duration"
+        name="duration_minutes"
+        min="1"
+        max="1440"
+        step="1"
+        value="60"
+        required
+    >
+
+    <small>Minutes (1–1440)</small>
+
+    <label for="planned-date">Planned start (optional)</label>
+
+    <div class="planned-start">
+
+        <input
+            id="planned-date"
+            type="text"
+            placeholder="MM/DD/YYYY"
+            maxlength="10"
+            inputmode="numeric"
+            autocomplete="off"
+        >
+
+        <input
+            id="planned-time"
+            type="text"
+            placeholder="7:30 PM"
+            maxlength="8"
+            autocomplete="off"
+        >
+
+    </div>
+
+    <input
+        id="planned-at"
+        type="hidden"
+        name="planned_at"
+    >
+
+    <small>
+        Seattle local time · Date: MM/DD/YYYY · Time: 7:30 PM
+    </small>
+
+    <label for="theme">Photography theme</label>
+
+    <input
+        id="theme"
+        name="theme"
+        list="themes"
+        maxlength="200"
+        placeholder="e.g. sunset, mountains, rainy city"
+        value="Scenic views"
+        required
+    >
+
+    <datalist id="themes">
+        {% for t in themes %}
+            <option value="{{t}}">
+        {% endfor %}
+    </datalist>
+
+    <label for="start">Starting location</label>
+
+    <select id="start" name="starting_location">
+        {% for s in starts %}
+            <option>{{s}}</option>
+        {% endfor %}
+    </select>
+
+    <label for="search-area">Search area</label>
+
+    <select id="search-area" name="search_area">
+        <option value="nearby">Within walking budget</option>
+        <option value="citywide">All Seattle viewpoints</option>
+    </select>
+
+    <!-- P3 Design Iteration: clearer search area instructions -->
+
+    <p class="muted">
+        <strong>Within walking budget:</strong>
+        Find nearby photography spots based on your available
+        time and estimated walking distance.
+
+        <br><br>
+
+        <strong>All Seattle viewpoints:</strong>
+        Explore photography spots across Seattle, including
+        locations beyond your walking budget.
+    </p>
+
+    <p class="muted">
+        Distances are straight-line estimates, not actual walking routes.
+        Themes help rank viewpoints.
+        Each recommendation includes a verified location photo.
+    </p>
+
+    <button>Find spots →</button>
+
+    <p id="loading" role="status" hidden>
+        Finding photography spots near you…
+    </p>
+
+</form>
+
+{% endblock %}

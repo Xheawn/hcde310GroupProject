@@ -1,26 +1,117 @@
 # Photo Window
-Local Flask course-project prototype based on the P2 proposal. Python 3.10+.
 
-```sh
+Photo Window is a Flask web application that helps UW students discover photography locations in Seattle based on their available time, photography preferences, and weather conditions.
+
+## Target Audience and Value
+
+Our target users are UW students who enjoy photography and want to explore Seattle during their free time. Instead of checking maps, weather forecasts, and photography locations separately, users can find this information in one application.
+
+## Main Features
+
+- Personalized recommendations based on available time, photography theme, and starting location.
+- Optional planned date and time with weather and daylight information.
+- Nearby and citywide search modes.
+- Verified location photographs with source attribution.
+- Interactive Leaflet map.
+- Favorites saved in a local JSON file.
+- Helpful messages for empty results and application errors.
+
+## Design Choices
+
+We designed Photo Window as a browser-based application for easy access without installing a mobile app.
+
+Recommendations appear when users submit their preferences. The application remembers favorite locations through JSON storage.
+
+Based on usability concerns, we added separate explanations for the two search area options to make their differences clearer.
+
+When no suitable locations are found, the application suggests increasing the time budget or expanding the search area.
+
+## Technical Choices
+
+- Python and Flask: Handle application logic and web requests.
+- Seattle Parks Viewpoints API: Provides photography location data.
+- Open-Meteo API: Provides weather forecasts and daylight information.
+- Wikimedia Commons: Provides historical location photographs.
+- Leaflet and OpenStreetMap: Display recommendations geographically.
+- JSON: Provides lightweight persistent storage for favorites.
+
+Our depth feature is Made for a Place, implemented through Seattle-specific recommendations and an interactive map.
+
+## How to Run
+
+Requirements: Python 3.10+ and an internet connection.
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Xheawn/hcde310GroupProject.git
+cd hcde310GroupProject/PhotoWindowV2
+```
+
+2. Create and activate a virtual environment:
+
+```bash
 python3 -m venv .venv
 source .venv/bin/activate
-pip install -r requirements.txt
-python app.py
 ```
-Open http://127.0.0.1:5000. Windows activation: `.venv\Scripts\activate`.
-Run `python -m pytest` from this directory.
 
-Live network access is required for Seattle Viewpoints, Open-Meteo, Leaflet and OpenStreetMap tiles. No API keys are needed for the public noncommercial endpoints. Weather is cached for 15 minutes and requested for at most 12 shortlisted viewpoints per search. Viewpoints are cached for 15 minutes. Time adjusts shortlist size and distance weight; distance is straight-line, not travel time. Viewpoint characteristics and photo themes contribute separately to recommendation ranking. Forecasts use the current Seattle hour. Favorites are shared local JSON data, not per-user accounts. This is a local prototype, not a production multi-user service. Do not expose it publicly without security and storage improvements.
+For Windows:
 
-Sources: Seattle Parks Viewpoints (Seattle Open Data), Open-Meteo (CC BY 4.0), Leaflet, OpenStreetMap contributors. Review provider terms before deployment.
+```powershell
+.venv\Scripts\activate
+```
 
-AI disclosure: This initial implementation was generated with ChatGPT from the team's P2 proposal. Review and understand the code, record actual AI use in the course log, verify live API responses, and conduct real usability testing before submission. No user testing is claimed here.
+3. Install dependencies:
 
-## V2 changes
-Custom integer duration (1–1440 minutes), free-text English themes, curated place-name hints and rain-aware scoring. The default search uses a rough straight-line round-trip walking budget (4 km/h, 10 minutes for photos), not verified routes. An optional planned start uses Seattle local time. For dates in the Open-Meteo forecast range, recommendations show the forecast for the start hour and whether the planned window overlaps daylight or the 30 minutes on either side of sunrise or sunset. Searches without a planned time use the current forecast.
+```bash
+python -m pip install -r requirements.txt
+```
 
-## Location photographs
+4. Start the application:
 
-Search results require a verified photograph of the named location or its view. A matching photo is preferred. A verified photo without theme evidence is labeled as a location reference. Location suitability is evaluated independently and weaker matches are identified in each recommendation.
+```bash
+python -m flask --app app run --port 8082
+```
 
-Photo lookup tries a location-and-theme search, a location-only search, Wikipedia and Commons location files, nearby geotagged files with independent place evidence, and the attributed local catalog. Set `FLICKR_API_KEY` before starting Flask to also check Flickr. The recommendation search checks more viewpoints when the first batch cannot fill the results. Flask logs candidate, theme-match, photo, API-error and result counts. `photo_unavailable` counts completed lookups with no verified image, and `photo_unresolved` counts misses where a provider or file could not be checked.
+5. Open http://127.0.0.1:8082 in your browser.
+
+No API keys are required for the main features. An optional `FLICKR_API_KEY` enables additional photo searches. See `.env.example`.
+
+## Testing
+
+Run automated tests using:
+
+```bash
+python -m pytest -v
+```
+
+On December 6, 2026, all 18 automated tests passed.
+
+See [testing.md](testing.md) for manual testing, user testing, design iteration, and run check records.
+
+## AI Use
+
+We used ChatGPT to assist with code generation, debugging, documentation, and interface improvements. Our team reviewed the implementation and manually verified application behavior.
+
+See [AI Use Log](P3/ai_use.md) for details.
+
+## Limitations
+
+- Distances are straight-line estimates rather than actual walking routes.
+- Historical photographs may not reflect current conditions.
+- Weather forecasts may change and nearby locations may share similar forecasts.
+- Favorites are stored locally and shared rather than linked to individual accounts.
+
+## Next Steps
+
+1. Integrate actual walking routes and travel-time estimates.
+2. Improve planned date and time input based on usability testing.
+3. Improve favorites management and personalization.
+
+## Demo Video
+
+[Demo video link — to be added]
+
+## Data Sources
+
+Seattle Open Data, Open-Meteo (CC BY 4.0), Wikimedia Commons, Leaflet, and OpenStreetMap contributors.
